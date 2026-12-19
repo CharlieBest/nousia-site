@@ -6,7 +6,7 @@
 <title>Nousia · AI workflow consulting</title>
 <meta name="description" content="AI workflow consulting for UK businesses. Fixed-price audit from £1,950, fully remote.">
 <link rel="canonical" href="https://nousia.uk/">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#0E1116">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nousia">
 <meta property="og:title" content="Nousia · AI workflow consulting">
@@ -21,232 +21,619 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Nousia","url":"https://nousia.uk/","description":"AI workflow consulting for UK businesses.","email":"charlie@nousia.uk","telephone":"+447493325040","areaServed":"United Kingdom"}
 </script>
+<script>document.documentElement.className="js"</script>
 <style>
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/plex-sans-latin.woff2) format("woff2")}
 @font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin.woff2) format("woff2")}
 
 :root{
+  --night:#0E1116; --night-2:#161B22; --night-3:#1F262F; --night-line:#2B333E;
   --ink:#16181D; --ink-2:#3A3D44; --ink-3:#5C6069;
-  --paper:#FFFFFF; --sand:#F4F1EA; --line:#E4E1DA; --line-2:#D8D5CE; --line-3:#C9C5BC;
-  --teal:#0F766E; --teal-d:#115E59; --teal-l:#E6F2F1; --mint:#5EEAD4;
+  --paper:#FFFFFF; --sand:#F4F1EA; --sand-2:#ECE7DB; --line:#E4E1DA; --line-2:#D8D5CE; --line-3:#C9C5BC;
+  --teal:#0F766E; --teal-d:#115E59; --teal-deep:#0B3B38; --teal-l:#E6F2F1; --teal-m:#B7DAD6; --mint:#5EEAD4;
+  --on-night:#C9CED6; --on-night-2:#9BA3AF;
   --serif:Newsreader,Georgia,"Times New Roman",serif;
   --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --wrap:1160px; --pad:clamp(20px,4vw,24px); --section:clamp(56px,8vw,88px);
+  --wrap:1200px; --pad:clamp(20px,4vw,32px); --section:clamp(72px,10vw,128px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow:0 1px 2px rgba(14,17,22,.06),0 12px 32px -12px rgba(14,17,22,.22);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;font-size:1rem}
-h1,h2,p,ul,ol{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;font-size:1rem;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 a{color:var(--teal)}
 main a:not(.btn):hover{color:var(--teal-d)}
-.dark a:not(.btn):hover,.cta-band a:not(.btn):hover,.site-footer a:hover{color:#fff}
+.on-dark a:not(.btn):hover,.site-footer a:hover{color:#fff}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
-.dark :focus-visible,.cta-band :focus-visible{outline-color:var(--mint)}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:10;text-decoration:none;font-weight:600}
+.on-dark :focus-visible,.site-header :focus-visible,.cta :focus-visible{outline-color:var(--mint)}
+.cta :focus-visible{outline-color:var(--ink)}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;z-index:60;text-decoration:none;font-weight:600}
 .skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .wrap{max-width:var(--wrap);margin:0 auto;padding:var(--section) var(--pad)}
-.wrap.tight{padding-block:clamp(44px,6vw,72px)}
+.wrap.tight{padding-block:clamp(56px,7vw,88px)}
+.on-dark{background:var(--night);color:#fff}
 .sand{background:var(--sand)}
-.dark{background:var(--ink);color:#fff}
-.cta-band{background:var(--teal);color:#fff}
+.teal{background:var(--teal);color:#fff}
+.deep{background:var(--teal-deep);color:#fff}
 
 h1,h2,.serif{font-family:var(--serif);font-weight:500}
-h1{font-size:clamp(2.25rem,1.2rem + 4.4vw,3.75rem);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem);line-height:1.15;max-width:22em;text-wrap:balance}
-h2.wide{max-width:26em}
-.lead{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);color:var(--ink-2);max-width:36em}
-.label{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.item-title{font-weight:600;font-size:1.0625rem}
+h1{font-size:clamp(2.75rem,1.4rem + 6vw,5.25rem);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.5rem);line-height:1.05;letter-spacing:-.015em;max-width:18em;text-wrap:balance}
+.lead{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);color:var(--ink-2);max-width:34em}
+.on-dark .lead{color:var(--on-night)}
+.item-title{font-weight:600;font-size:1.125rem;line-height:1.3}
 .item-body{margin-top:8px;color:var(--ink-2);max-width:34em}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;transition:background-color .15s,border-color .15s,color .15s}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:var(--teal-d);color:#fff}
-.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-3)}
-.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
-.btn-light{background:#fff;color:var(--ink)}
-.btn-light:hover{background:var(--teal-l);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .2s var(--ease),box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn svg{transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-mint{background:var(--mint);color:var(--night)}
+.btn-mint:hover{background:#99F6E4;color:var(--night);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.btn-line{background:transparent;color:#fff;border-color:#4A525E}
+.btn-line:hover{border-color:#fff;color:#fff;transform:translateY(-2px)}
+.btn-dark{background:var(--night);color:#fff}
+.btn-dark:hover{background:#000;color:#fff;transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(0,0,0,.6)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-d);color:#fff;transform:translateY(-2px)}
+
+/* progress line */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--mint);z-index:70;pointer-events:none}
 
 /* header */
-.site-header{background:#fff;border-bottom:1px solid var(--line)}
-.site-header .wrap{padding-block:14px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink);font-weight:600;font-size:1.5rem;letter-spacing:-.015em}
-.brand:hover{color:var(--ink)}
-.nav{display:flex;align-items:center;gap:8px;font-size:.9375rem}
-.nav a:not(.btn){color:var(--ink-2);text-decoration:none;padding:12px 10px;border-radius:6px}
-.nav a:not(.btn):hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.nav .btn{min-height:44px;padding:10px 18px;margin-left:8px}
-@media (max-width:640px){.nav a:not(.btn){display:none}.brand{font-size:1.3125rem}.nav .btn{margin-left:0;padding-inline:14px;font-size:.9375rem}}
+.site-header{position:sticky;top:0;z-index:50;background:var(--night);border-bottom:1px solid rgba(255,255,255,.08)}
+.site-header .wrap{padding-block:10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:#fff;font-weight:600;font-size:1.5rem;letter-spacing:-.015em}
+.brand:hover{color:#fff}
+.nav{display:flex;align-items:center;gap:4px;font-size:.9375rem}
+.nav a:not(.btn){color:var(--on-night);text-decoration:none;padding:12px 14px;border-radius:8px;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
+.nav a:not(.btn):hover{color:#fff}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:10px 20px;margin-left:10px;font-size:.9375rem}
+@media (max-width:700px){.nav a:not(.btn){display:none}.brand{font-size:1.3125rem}.nav .btn{margin-left:0;padding-inline:16px}}
 
 /* hero */
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px clamp(32px,5vw,56px)}
-.hero-copy{flex:999 1 460px;min-width:0}
-.hero .lead{margin-top:24px}
-.hero-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
-.hero-note{margin-top:20px;font-size:.875rem;color:var(--ink-3)}
-.report{flex:1 1 340px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,28px)}
-.report h2{margin:0 0 20px;font-size:1.5rem;line-height:1.2}
-.report ol{display:flex;flex-direction:column;gap:12px}
-.report li{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:8px;border:1px solid var(--line)}
-.report li.first{background:var(--teal-l);border-color:var(--teal-l)}
-.report .n{font-weight:600;color:var(--ink-3);font-size:1.125rem;line-height:1.3;min-width:1ch}
-.report li.first .n{color:var(--teal)}
-.report .caption{margin-top:16px;font-size:.8125rem;color:var(--ink-3)}
-.report .t{font-weight:600}
-.report .m{margin-top:2px;font-size:.8125rem;color:var(--ink-2)}
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 55% at 78% 38%,rgba(15,118,110,.42),transparent 70%),
+  radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.2px) 0 0/26px 26px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px clamp(32px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,112px)}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero .lead{margin-top:28px}
+.hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.facts{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.9375rem;color:var(--on-night)}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.pipe{width:100%;height:auto;display:block;max-width:480px;margin-inline:auto;overflow:visible}
+.pipe text{font-family:var(--sans)}
+.pipe .row-fill{transform-box:fill-box;transform-origin:left;animation:fill 5.6s var(--ease) infinite}
+.pipe .row-fill.b{animation-delay:.5s}.pipe .row-fill.c{animation-delay:1s}
+@keyframes fill{0%{transform:scaleX(0)}45%,88%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:.0}}
+.pipe .flow{stroke-dasharray:5 6;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-11}}
+.pipe .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.35);opacity:0}}
+.pipe-cap{margin-top:14px;text-align:center;font-size:.8125rem;color:var(--on-night-2)}
 
-/* grids */
-.cols{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 16px}
-.cols.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 32px}
-.rule{border-top:2px solid var(--ink);padding-top:18px}
-.step{background:#fff;border-radius:12px;padding:24px}
-.step .no{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:600}
-.step .item-title{margin-top:16px}
+/* who ticker */
+.who .wrap{padding-bottom:clamp(40px,5vw,64px)}
+.ticker{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) clamp(56px,7vw,96px)}
+.ticker ul{display:flex;flex-wrap:wrap;gap:12px}
+.ticker li{padding:16px 28px;border:1px solid var(--line-2);border-radius:999px;font-size:clamp(1rem,.9rem + .5vw,1.25rem);font-weight:500;background:#fff;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.ticker li:hover{background:var(--night);color:#fff;border-color:var(--night);transform:translateY(-3px)}
+.ticker li:nth-child(3n+1){background:var(--teal-l);border-color:var(--teal-m)}
+.ticker li:nth-child(3n+1):hover{background:var(--night);border-color:var(--night)}
 
-/* prices */
-.plans{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
-.plan{border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,28px);background:#fff}
-.plan.featured{border:2px solid var(--teal)}
-.plan .label{color:var(--ink-3)}
-.plan.featured .label{color:var(--teal)}
-.plan h3{margin:8px 0 0;font-size:1.25rem;font-weight:600}
-.plan .price{margin-top:16px;font-family:var(--serif);font-size:clamp(2rem,1.6rem + 1.2vw,2.5rem);line-height:1;font-variant-numeric:lining-nums}
-.plan .unit{margin-top:6px;font-size:.875rem;color:var(--ink-2)}
-.plan .desc{margin-top:18px;color:var(--ink-2)}
-.extras{margin-top:48px}
-.extras h3{margin:0;font-weight:600;font-size:1.0625rem}
-.extras ul{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:48px}
-.extras li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
-.extras li span:last-child{color:var(--ink-2);text-align:right;white-space:nowrap}
+/* hours bento */
+.bento{margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cell{border-radius:24px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:22px;transition:transform .3s var(--ease),box-shadow .3s}
+.cell:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.cell.w4{grid-column:span 4}.cell.w2{grid-column:span 2}
+.cell.white{background:#fff;border:1px solid var(--line)}
+.cell.night{background:var(--night);color:#fff}
+.cell.night .item-body{color:var(--on-night)}
+.cell.tealc{background:var(--teal);color:#fff}
+.cell.tealc .item-body{color:var(--teal-l)}
+.stage{background:var(--sand-2);border-radius:16px;padding:18px;flex:1;display:grid;place-items:center;min-height:150px}
+.stage svg{width:100%;height:auto;max-width:360px;display:block}
+.cell .item-title{font-size:1.1875rem}
+@media (min-width:961px){.cell.w4{flex-direction:row;align-items:stretch}.cell.w4 .stage{flex:1.05}.cell.w4 .txt{flex:.95;align-self:center}}
+@media (max-width:960px){.cell.w4,.cell.w2{grid-column:span 6}}
+@media (min-width:601px) and (max-width:960px){.cell.w2{grid-column:span 3}}
+.b-flow{stroke-dasharray:4 5}
+.cell:hover .b-flow{animation:dash 1s linear infinite}
+.bub{transition:transform .4s var(--ease)}
+.cell:hover .bub.s1{transform:translateX(-10px)}
+.cell:hover .bub.s2{transform:translateX(10px)}
+.cell:hover .bub.s3{transform:translateX(-14px)}
+.cell:hover .stack1{transform:translate(6px,6px)}.cell:hover .stack2{transform:translate(12px,12px)}.cell:hover .stack3{transform:translate(18px,18px)}
+.stack1,.stack2,.stack3{transition:transform .4s var(--ease)}
+
+/* calculator */
+.calc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px clamp(32px,6vw,88px);align-items:center}
+@media (max-width:960px){.calc-wrap{grid-template-columns:1fr}}
+.teal .lead{color:var(--teal-l)}
+.calc{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(24px,3.5vw,40px);box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.field+.field{margin-top:26px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600;font-size:.9375rem}
+.field output{font-family:var(--serif);font-size:1.75rem;line-height:1;color:var(--teal);font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:10px 0 0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--teal) var(--p,30%),var(--line) var(--p,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--teal)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--teal)}
+.result{margin-top:30px;padding:26px;border-radius:20px;background:var(--night);color:#fff}
+.result .big{font-family:var(--serif);font-size:clamp(2.75rem,1.6rem + 4.6vw,4.5rem);line-height:1;letter-spacing:-.02em;color:var(--mint);font-variant-numeric:lining-nums tabular-nums}
+.result .sub{margin-top:10px;color:var(--on-night);font-size:1rem}
+.result .fine{margin-top:16px;font-size:.8125rem;color:var(--on-night-2)}
+
+/* how: stepper */
+.how-grid{margin-top:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px clamp(32px,5vw,72px);align-items:start}
+@media (max-width:960px){.how-grid{grid-template-columns:1fr}}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{position:relative;display:grid;grid-template-columns:44px 1fr;gap:4px 16px;text-align:left;width:100%;padding:20px 22px;border-radius:20px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit;cursor:pointer;overflow:hidden;transition:background-color .25s,border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.tab:hover{border-color:var(--line-3);transform:translateX(4px)}
+.tab .no{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sand);font-weight:600;font-size:1.0625rem;transition:background-color .25s,color .25s}
+.tab .t{font-weight:600;font-size:1.125rem;align-self:center}
+.tab .b{grid-column:2;color:var(--ink-2);max-width:30em}
+.tab[aria-selected=true]{background:var(--night);border-color:var(--night);color:#fff;box-shadow:var(--shadow)}
+.tab[aria-selected=true] .b{color:var(--on-night)}
+.tab[aria-selected=true] .no{background:var(--mint);color:var(--night)}
+.tab .bar-t{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--mint);transform:scaleX(0);transform-origin:left}
+.tab[aria-selected=true] .bar-t.run{animation:tabfill var(--dur,6s) linear forwards}
+@keyframes tabfill{to{transform:scaleX(1)}}
+.stage-wrap{display:none}
+.js .stage-wrap{display:block}
+.stage-box{position:relative;background:var(--sand);border-radius:32px;padding:clamp(18px,3vw,32px);min-height:430px;overflow:hidden}
+.stage-box::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(22,24,29,.09) 1px,transparent 1.2px) 0 0/22px 22px;pointer-events:none}
+.panel{position:absolute;inset:clamp(18px,3vw,32px);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(.985);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:960px){.stage-box{min-height:400px}}
+.nojs-steps{display:none}
+
+/* mini window (used in panels) */
+.window{width:100%;max-width:440px;background:#fff;border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.window-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FAF9F6}
+.window-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-3);display:block}
+.window-body{padding:20px}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rank li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:12px}
+.rank li.first{background:var(--teal-l);border-color:var(--teal-m)}
+.rank .n{font-weight:600;color:var(--ink-3);line-height:1.3}
+.rank li.first .n{color:var(--teal)}
+.rank .t{font-weight:600;line-height:1.3;font-size:.9375rem}
+.rank .m{margin-top:2px;font-size:.8125rem;color:var(--ink-2)}
+.bar{margin-top:9px;height:6px;border-radius:99px;background:rgba(22,24,29,.08);overflow:hidden}
+.bar b{display:block;height:100%;width:var(--w);border-radius:99px;background:var(--teal);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease) var(--d,0s)}
+.panel.on .bar b{transform:scaleX(1)}
+.window h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;margin-bottom:14px}
+.caption{margin-top:14px;font-size:.8125rem;color:var(--ink-3)}
+/* survey */
+.q{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.cb{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line-3);display:grid;place-items:center;transition:background-color .3s,border-color .3s}
+.cb svg{opacity:0;transform:scale(.5);transition:opacity .3s,transform .3s var(--ease)}
+.q.done .cb{background:var(--teal);border-color:var(--teal)}
+.q.done .cb svg{opacity:1;transform:none}
+.sk{height:10px;border-radius:99px;background:var(--sand-2)}
+.panel.on .q.done .cb{transition-delay:var(--d,0s)}
+/* calls */
+.call{width:100%;max-width:440px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{aspect-ratio:4/3;border-radius:16px;background:var(--night);display:grid;place-items:center;position:relative}
+.tile i{display:block;width:44px;height:44px;border-radius:50%;background:#3A4350}
+.tile.act{box-shadow:0 0 0 3px var(--mint)}
+.tile.act i{background:var(--teal)}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line-2);font-size:.875rem;font-weight:500}
+.chip.on{background:var(--night);color:#fff;border-color:var(--night)}
+/* readout switches */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:.9375rem;font-weight:500}
+.sw:first-of-type{border-top:0}
+.tog{flex:none;width:46px;height:26px;border-radius:99px;background:var(--line-3);position:relative;transition:background-color .35s var(--ease)}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.panel.on .tog.on{background:var(--teal);transition-delay:var(--d,0s)}
+.panel.on .tog.on::after{transform:translateX(20px);transition-delay:var(--d,0s)}
+
+/* prices (dark) */
+.plans{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.plan{border:1px solid var(--night-line);border-radius:28px;padding:clamp(26px,3vw,38px);background:var(--night-2);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.plan:hover{transform:translateY(-6px);border-color:#4A525E;box-shadow:0 24px 48px -24px rgba(0,0,0,.7)}
+.plan.featured{background:var(--mint);color:var(--night);border-color:var(--mint)}
+.plan.featured:hover{border-color:var(--mint)}
+.plan .label{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-night-2)}
+.plan.featured .label{color:var(--teal-deep)}
+.plan h3{margin:10px 0 0;font-size:1.3125rem;font-weight:600}
+.plan .price{margin-top:24px;font-family:var(--serif);font-size:clamp(2.5rem,1.8rem + 2.4vw,3.5rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.plan .unit{margin-top:8px;font-size:.9375rem;color:var(--on-night)}
+.plan.featured .unit,.plan.featured .desc{color:#1B3D3A}
+.plan .desc{margin-top:22px;color:var(--on-night);max-width:28em}
+.extras{margin-top:64px}
+.extras h3{margin:0;font-weight:600;font-size:1.25rem}
+.extras ul{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));column-gap:56px}
+.extras li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--night-line);transition:padding .2s var(--ease),background-color .2s}
+.extras li:hover{padding-inline:14px;background:var(--night-2)}
+.extras li span:last-child{color:var(--mint);text-align:right;white-space:nowrap;font-variant-numeric:lining-nums}
 @media (max-width:420px){.extras li{flex-direction:column;gap:2px}.extras li span:last-child{text-align:left;white-space:normal}}
 
-/* who */
-.who{display:flex;flex-wrap:wrap;gap:28px clamp(32px,5vw,56px);align-items:flex-start}
-.who h2{flex:1 1 320px;font-size:clamp(1.625rem,1.1rem + 1.8vw,2.25rem)}
-.who ul{flex:2 1 460px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
-.who li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+/* trust */
+.points{margin-top:56px;border-top:1px solid var(--line-3)}
+.point{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line-3);transition:padding .3s var(--ease),background-color .3s}
+.point:hover{background:#fff;padding-inline:24px}
+.point .num{font-family:var(--serif);font-size:2.25rem;color:var(--teal);line-height:1}
+.point .item-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.15}
+.point .item-body{margin:0;max-width:none;font-size:1.0625rem}
+@media (max-width:820px){.point{grid-template-columns:48px 1fr}.point .item-body{grid-column:2}}
+
+
+/* trust bento */
+.tbento{margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tcell{grid-column:span 3;border-radius:28px;padding:clamp(22px,3vw,32px);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:24px;transition:transform .3s var(--ease),box-shadow .3s}
+.tcell:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tcell.tw6{grid-column:span 6}
+.tcell.night{background:var(--night);color:#fff;border-color:var(--night)}
+.tcell.night .item-body{color:var(--on-night)}
+.tcell.tealc{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tcell.tealc .item-body{color:var(--teal-l)}
+.tcell .item-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.15}
+.tstage{background:var(--sand);border-radius:20px;padding:20px;display:grid;place-items:center;min-height:200px}
+.tstage svg{width:100%;max-width:340px;height:auto;display:block}
+.tcell.night .tstage{background:var(--sand-2)}
+.tcell.tealc .tstage{background:var(--teal-l)}
+.tstage.wide svg{max-width:520px}
+.tcell:hover .b-flow{animation:dash 1s linear infinite}
+@media (min-width:961px){.tcell.tw6{flex-direction:row;align-items:center}.tcell.tw6 .tstage{flex:1.1}.tcell.tw6>div:last-child{flex:.9}}
+@media (max-width:820px){.tcell,.tcell.tw6{grid-column:span 6}}
+
+/* msp diagram */
+.msp-fig{margin-bottom:20px;padding:24px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.msp-fig svg{width:100%;max-width:420px;height:auto;display:block;margin-inline:auto}
 
 /* msp */
-.msp .wrap{display:flex;flex-wrap:wrap;gap:40px clamp(32px,5vw,56px);align-items:center}
-.msp .copy{flex:999 1 460px;min-width:0}
-.msp .lead{color:#D5D8DE;margin-top:20px}
-.msp ul{flex:1 1 320px;display:flex;flex-direction:column;gap:14px}
-.msp li{padding:16px 18px;border:1px solid #4A505C;border-radius:10px}
-.msp .btn{align-self:flex-start;margin-top:6px}
+.msp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px clamp(32px,6vw,88px);align-items:center}
+@media (max-width:960px){.msp .wrap{grid-template-columns:1fr}}
+.msp .lead{color:#CFE3E1;margin-top:24px}
+.msp ul{display:flex;flex-direction:column;gap:12px}
+.msp li.pt{padding:22px 26px;border:1px solid rgba(255,255,255,.22);border-radius:20px;font-weight:500;font-size:1.125rem;transition:background-color .25s,transform .25s var(--ease)}
+.msp li.pt:hover{background:rgba(255,255,255,.08);transform:translateX(6px)}
+.msp .btn{margin-top:10px;align-self:flex-start}
 
 /* faq */
-.faq .wrap{max-width:860px}
-.faq dl{margin:32px 0 0;border-bottom:1px solid var(--line-2)}
-.faq .q{border-top:1px solid var(--line-2);padding:22px 0 0;font-weight:600;font-size:1.0625rem}
-.faq .a{margin:8px 0 0;padding-bottom:22px;color:var(--ink-2);max-width:40em}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px clamp(32px,6vw,88px);align-items:start}
+@media (max-width:960px){.faq .wrap{grid-template-columns:1fr}}
+.faq .list{border-bottom:0}
+.faq details:last-child{border-bottom:1px solid var(--line-3)}
+.faq details{border-top:1px solid var(--line-3)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--serif);font-size:clamp(1.25rem,1.1rem + .6vw,1.625rem);line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-3);font-family:var(--sans);font-size:1.5rem;line-height:1;transition:background-color .2s,color .2s,transform .3s var(--ease)}
+.faq details[open] summary::after{content:"–";background:var(--night);color:#fff;border-color:var(--night)}
+.faq summary:hover{color:var(--teal-d)}
+.faq .a{padding:0 60px 28px 0;color:var(--ink-2);font-size:1.0625rem;max-width:38em}
 
-/* book */
-.cta-band .wrap{display:flex;flex-wrap:wrap;gap:32px clamp(32px,5vw,56px);align-items:center;justify-content:space-between}
-.cta-band .copy{flex:999 1 460px;min-width:0}
-.cta-band h2{font-size:clamp(1.875rem,1.2rem + 2.6vw,2.75rem);line-height:1.1}
-.cta-band p.lead{color:var(--teal-l);margin-top:16px;font-size:1.125rem}
-.cta-side{flex:1 1 280px;display:flex;flex-direction:column;gap:14px}
-.cta-side .btn{font-size:1.0625rem;min-height:52px}
-.cta-side .alt{font-size:.9375rem;color:var(--teal-l);text-align:center}
-.cta-band a:not(.btn){color:#fff;text-underline-offset:3px;display:inline-block;padding:10px 2px}
-.cta-band a:not(.btn):hover{color:#fff;text-decoration-thickness:2px}
+/* cta */
+.cta{background:var(--mint);color:var(--night)}
+.cta .wrap{padding-block:clamp(80px,11vw,152px)}
+.cta h2{font-size:clamp(2.5rem,1.2rem + 6vw,6rem);line-height:.98;max-width:12em}
+.cta .lead{color:#0B2B28;margin-top:28px;font-size:clamp(1.125rem,1rem + .5vw,1.375rem)}
+.cta-row{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.cta .alt{font-size:1.0625rem}
+.cta a:not(.btn){color:var(--night);text-underline-offset:4px;display:inline-block;padding:12px 2px;font-weight:500}
+.cta a:not(.btn):hover{color:#000;text-decoration-thickness:2px}
 
 /* footer */
-.site-footer{background:var(--ink);color:#C9CCD2;font-size:.875rem}
-.site-footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.site-footer{background:var(--night);color:var(--on-night);font-size:.875rem}
+.site-footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .site-footer .brandline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .site-footer .name{color:#fff;font-weight:600;font-size:1.125rem}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--night);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .3s var(--ease)}
+.callbar.show{transform:none}
+.callbar .btn{width:100%}
+@media (max-width:700px){.callbar{display:block}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .bar b{transform:scaleX(1)}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Nousia home">
-      <svg width="40" height="28" viewBox="2.25 7.75 43.5 30.75" aria-hidden="true" focusable="false"><path d="M8.5 17.5 L5 10.5 M39.5 17.5 L43 10.5" stroke="#16181D" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="14.5" cy="25" r="9" stroke="#16181D" stroke-width="3.5" fill="none"/><circle cx="33.5" cy="25" r="9" stroke="#16181D" stroke-width="3.5" fill="none"/><circle cx="16.5" cy="23" r="3.4" fill="#0F766E"/><circle cx="35.5" cy="23" r="3.4" fill="#0F766E"/><path d="M21.6 33 L24 37.5 L26.4 33 Z" fill="#0F766E"/></svg>
+      <svg width="40" height="28" viewBox="2.25 7.75 43.5 30.75" aria-hidden="true" focusable="false"><path d="M8.5 17.5 L5 10.5 M39.5 17.5 L43 10.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="14.5" cy="25" r="9" stroke="#FFFFFF" stroke-width="3.5" fill="none"/><circle cx="33.5" cy="25" r="9" stroke="#FFFFFF" stroke-width="3.5" fill="none"/><circle cx="16.5" cy="23" r="3.4" fill="#5EEAD4"/><circle cx="35.5" cy="23" r="3.4" fill="#5EEAD4"/><path d="M21.6 33 L24 37.5 L26.4 33 Z" fill="#5EEAD4"/></svg>
       <span>nousia</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#prices">Prices</a>
       <a href="#msp">For MSPs</a>
-      <a class="btn btn-primary" href="mailto:charlie@nousia.uk?subject=20-minute%20call">Book a 20-minute call</a>
+      <a class="btn btn-mint" href="https://cal.com/nousia/20-minute-call">Book a 20-minute call</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero sand" id="top">
+  <!-- HERO -->
+  <section class="hero on-dark">
     <div class="wrap">
-      <div class="hero-copy">
-        <h1>Give your team back the hours lost to admin</h1>
+      <div>
+        <h1>Give your team back the hours lost to <em>admin</em></h1>
         <p class="lead">Nousia finds the repeat work in your business and sets up AI workflows that take it on, using the tools you already have. It starts with a fixed-price audit, done remotely around your working day.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:charlie@nousia.uk?subject=20-minute%20call">Book a 20-minute call</a>
-          <a class="btn btn-ghost" href="#prices">See prices</a>
+          <a class="btn btn-mint" href="https://cal.com/nousia/20-minute-call">Book a 20-minute call <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-line" href="#prices">See prices</a>
         </div>
-        <p class="hero-note">Fixed price from £1,950 · Fully remote · Teams calls early, at lunch or after 5pm</p>
+        <ul class="facts">
+          <li>Fixed price from £1,950</li>
+          <li>Fully remote</li>
+          <li>Teams calls early, at lunch or after 5pm</li>
+        </ul>
       </div>
-      <aside class="report" aria-labelledby="report-title">
-        <h2 id="report-title" class="serif">Where AI saves this team the most time</h2>
-        <ol>
-          <li class="first"><span class="n">1</span><div><p class="t">Monthly client reports</p><p class="m">High impact · Low effort · Build first</p></div></li>
-          <li><span class="n">2</span><div><p class="t">Chasing timesheets and approvals</p><p class="m">High impact · Low effort</p></div></li>
-          <li><span class="n">3</span><div><p class="t">First drafts of proposals</p><p class="m">Medium impact · Medium effort</p></div></li>
-        </ol>
-        <p class="caption">Example audit report</p>
-      </aside>
+
+      <figure>
+        <svg class="pipe" viewBox="0 0 440 520" role="img" aria-label="Example: repeat tasks go to a workflow that prepares a draft or an update, your team checks it before anything goes out, then it goes to the client once approved.">
+          <!-- task rows -->
+          <g>
+            <rect x="20" y="8" width="400" height="56" rx="14" fill="#161B22" stroke="#2B333E"/>
+            <circle cx="46" cy="36" r="9" fill="#0F766E"/><path d="M42 36l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="68" y="41" fill="#fff" font-size="16" font-weight="600">Monthly client reports</text>
+            <rect x="36" y="55" width="368" height="4" rx="2" fill="#2B333E"/><rect class="row-fill" x="36" y="55" width="368" height="4" rx="2" fill="#5EEAD4"/>
+          </g>
+          <g>
+            <rect x="20" y="76" width="400" height="56" rx="14" fill="#161B22" stroke="#2B333E"/>
+            <circle cx="46" cy="104" r="9" fill="#0F766E"/><path d="M42 104l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="68" y="109" fill="#fff" font-size="16" font-weight="600">Chasing timesheets and approvals</text>
+            <rect x="36" y="123" width="368" height="4" rx="2" fill="#2B333E"/><rect class="row-fill b" x="36" y="123" width="368" height="4" rx="2" fill="#5EEAD4"/>
+          </g>
+          <g>
+            <rect x="20" y="144" width="400" height="56" rx="14" fill="#161B22" stroke="#2B333E"/>
+            <circle cx="46" cy="172" r="9" fill="#0F766E"/><path d="M42 172l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="68" y="177" fill="#fff" font-size="16" font-weight="600">First drafts of proposals</text>
+            <rect x="36" y="191" width="368" height="4" rx="2" fill="#2B333E"/><rect class="row-fill c" x="36" y="191" width="368" height="4" rx="2" fill="#5EEAD4"/>
+          </g>
+          <!-- connector 1 -->
+          <path class="flow" d="M220 204V248" stroke="#5EEAD4" stroke-width="2" fill="none"/>
+          <circle r="4.5" fill="#5EEAD4"><animateMotion dur="1.8s" repeatCount="indefinite" path="M220 204V248"/></circle>
+          <!-- workflow node -->
+          <circle class="pulse" cx="220" cy="282" r="34" fill="#0F766E"/>
+          <rect x="20" y="248" width="400" height="68" rx="18" fill="#0F766E"/>
+          <text x="48" y="277" fill="#fff" font-size="17" font-weight="600">Workflow prepares</text>
+          <text x="48" y="298" fill="#CFE9E6" font-size="14">a draft or an update</text>
+          <path class="flow" d="M220 316V360" stroke="#5EEAD4" stroke-width="2" fill="none"/>
+          <circle r="4.5" fill="#5EEAD4"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M220 316V360"/></circle>
+          <!-- person node -->
+          <rect x="20" y="360" width="400" height="68" rx="18" fill="#5EEAD4"/>
+          <circle cx="62" cy="394" r="18" fill="#0E1116"/><circle cx="62" cy="388" r="6" fill="#5EEAD4"/><path d="M51 404c2-7 20-7 22 0" stroke="#5EEAD4" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="94" y="389" fill="#0E1116" font-size="17" font-weight="600">Your team checks it</text>
+          <text x="94" y="410" fill="#10403B" font-size="14">before anything goes out</text>
+          <path class="flow" d="M220 428V472" stroke="#5EEAD4" stroke-width="2" fill="none"/>
+          <circle r="4.5" fill="#5EEAD4"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M220 428V472"/></circle>
+          <!-- client node -->
+          <rect x="20" y="472" width="400" height="48" rx="16" fill="#161B22" stroke="#5EEAD4" stroke-width="1.5"/>
+          <text x="48" y="502" fill="#fff" font-size="16" font-weight="600">Goes to the client <tspan fill="#9BA3AF" font-weight="400" font-size="14">· only once approved</tspan></text>
+        </svg>
+        <figcaption class="pipe-cap">Example workflow</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section aria-labelledby="hours">
+  <!-- WHO (ticker) -->
+  <section class="who" aria-labelledby="who-title">
     <div class="wrap">
-      <h2 id="hours" class="wide">The hours go on work your clients never see</h2>
-      <div class="cols">
-        <div class="rule"><p class="item-title">Reports built by hand</p><p class="item-body">Figures pulled from three systems every month, then pasted into the same template.</p></div>
-        <div class="rule"><p class="item-title">Chasing people</p><p class="item-body">Reminders for timesheets, paperwork and sign-offs, sent one email at a time.</p></div>
-        <div class="rule"><p class="item-title">Retyping</p><p class="item-body">Orders, CVs and forms copied from emails into the system that needs them.</p></div>
-        <div class="rule"><p class="item-title">The same questions</p><p class="item-body">Routine customer and client emails answered from scratch, every time.</p></div>
+      <h2 id="who-title" class="reveal">Built for owner-run teams of 10 to 150 people</h2>
+    </div>
+    <div class="ticker">
+      <ul>
+        <li>Marketing and creative agencies</li><li>Recruitment agencies</li><li>Logistics, freight and wholesale</li><li>Lettings and property management</li><li>Accountants and bookkeepers</li><li>M&amp;E and building services</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOURS (bento) -->
+  <section class="sand" aria-labelledby="hours">
+    <div class="wrap">
+      <h2 id="hours" class="reveal">The hours go on work your clients never see</h2>
+      <div class="bento">
+        <article class="cell white w4 reveal">
+          <div class="stage" aria-hidden="true">
+            <svg viewBox="0 0 320 150" fill="none">
+              <g stroke="#C9C5BC" fill="#fff"><rect x="8" y="10" width="86" height="34" rx="9"/><rect x="8" y="58" width="86" height="34" rx="9"/><rect x="8" y="106" width="86" height="34" rx="9"/></g>
+              <g fill="#D8D5CE"><rect x="18" y="22" width="40" height="5" rx="2.5"/><rect x="18" y="32" width="58" height="4" rx="2"/><rect x="18" y="70" width="46" height="5" rx="2.5"/><rect x="18" y="80" width="30" height="4" rx="2"/><rect x="18" y="118" width="36" height="5" rx="2.5"/><rect x="18" y="128" width="60" height="4" rx="2"/></g>
+              <g class="b-flow" stroke="#0F766E" stroke-width="2"><path d="M98 27C140 27 150 60 188 70"/><path d="M98 75H188"/><path d="M98 123C140 123 150 90 188 80"/></g>
+              <rect x="196" y="8" width="116" height="134" rx="12" fill="#fff" stroke="#C9C5BC"/>
+              <rect x="210" y="22" width="60" height="7" rx="3.5" fill="#16181D"/>
+              <g fill="#0F766E"><rect x="212" y="100" width="14" height="28" rx="3"/><rect x="232" y="84" width="14" height="44" rx="3"/><rect x="252" y="64" width="14" height="64" rx="3"/><rect x="272" y="76" width="14" height="52" rx="3"/></g>
+              <g fill="#D8D5CE"><rect x="210" y="40" width="88" height="4" rx="2"/><rect x="210" y="50" width="70" height="4" rx="2"/></g>
+            </svg>
+          </div>
+          <div class="txt"><p class="item-title">Reports built by hand</p><p class="item-body">Figures pulled from three systems every month, then pasted into the same template.</p></div>
+        </article>
+
+        <article class="cell night w2 reveal" style="--d:.08s">
+          <div class="stage" aria-hidden="true">
+            <svg viewBox="0 0 200 150" fill="none">
+              <g class="bub s1"><rect x="10" y="8" width="130" height="36" rx="14" fill="#fff" stroke="#C9C5BC"/><rect x="24" y="22" width="80" height="6" rx="3" fill="#D8D5CE"/></g>
+              <g class="bub s2"><rect x="60" y="56" width="130" height="36" rx="14" fill="#0F766E"/><rect x="74" y="70" width="70" height="6" rx="3" fill="#B7DAD6"/></g>
+              <g class="bub s3"><rect x="10" y="104" width="130" height="36" rx="14" fill="#fff" stroke="#C9C5BC"/><rect x="24" y="118" width="96" height="6" rx="3" fill="#D8D5CE"/></g>
+            </svg>
+          </div>
+          <div class="txt"><p class="item-title">Chasing people</p><p class="item-body">Reminders for timesheets, paperwork and sign-offs, sent one email at a time.</p></div>
+        </article>
+
+        <article class="cell tealc w2 reveal" style="--d:.08s">
+          <div class="stage" aria-hidden="true">
+            <svg viewBox="0 0 200 150" fill="none">
+              <rect x="8" y="14" width="76" height="60" rx="10" fill="#fff" stroke="#C9C5BC"/>
+              <g fill="#D8D5CE"><rect x="18" y="26" width="46" height="5" rx="2.5"/><rect x="18" y="38" width="56" height="4" rx="2"/><rect x="18" y="48" width="40" height="4" rx="2"/><rect x="18" y="58" width="50" height="4" rx="2"/></g>
+              <path class="b-flow" d="M90 44H114" stroke="#0F766E" stroke-width="2"/><path d="M110 38l8 6-8 6" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="122" y="14" width="72" height="122" rx="10" fill="#fff" stroke="#C9C5BC"/>
+              <g fill="#EFEBE1" stroke="#D8D5CE"><rect x="132" y="28" width="52" height="16" rx="5"/><rect x="132" y="54" width="52" height="16" rx="5"/><rect x="132" y="80" width="52" height="16" rx="5"/></g>
+              <rect x="132" y="106" width="52" height="16" rx="5" fill="#0F766E"/>
+              <rect x="137" y="33" width="28" height="4" rx="2" fill="#16181D"/><rect x="137" y="59" width="20" height="4" rx="2" fill="#16181D"/><rect x="137" y="85" width="34" height="4" rx="2" fill="#16181D"/>
+            </svg>
+          </div>
+          <div class="txt"><p class="item-title">Retyping</p><p class="item-body">Orders, CVs and forms copied from emails into the system that needs them.</p></div>
+        </article>
+
+        <article class="cell white w4 reveal" style="--d:.16s">
+          <div class="stage" aria-hidden="true">
+            <svg viewBox="0 0 320 150" fill="none">
+              <rect x="8" y="46" width="100" height="44" rx="16" fill="#0F766E"/><rect x="22" y="62" width="64" height="6" rx="3" fill="#B7DAD6"/><rect x="22" y="74" width="40" height="5" rx="2.5" fill="#B7DAD6"/>
+              <g class="b-flow" stroke="#0F766E" stroke-width="2"><path d="M112 68H150"/></g>
+              <g class="stack3"><rect x="176" y="18" width="130" height="42" rx="14" fill="#fff" stroke="#C9C5BC" opacity=".5"/></g>
+              <g class="stack2"><rect x="168" y="12" width="130" height="42" rx="14" fill="#fff" stroke="#C9C5BC" opacity=".75"/></g>
+              <g class="stack1"><rect x="160" y="6" width="130" height="42" rx="14" fill="#fff" stroke="#C9C5BC"/><rect x="174" y="20" width="84" height="6" rx="3" fill="#D8D5CE"/><rect x="174" y="32" width="56" height="5" rx="2.5" fill="#D8D5CE"/></g>
+              <g fill="#fff" stroke="#C9C5BC"><rect x="160" y="96" width="130" height="42" rx="14"/></g>
+              <rect x="174" y="110" width="84" height="6" rx="3" fill="#D8D5CE"/><rect x="174" y="122" width="56" height="5" rx="2.5" fill="#D8D5CE"/>
+            </svg>
+          </div>
+          <div class="txt"><p class="item-title">The same questions</p><p class="item-body">Routine customer and client emails answered from scratch, every time.</p></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="sand" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <h2 id="how-title" class="wide">A clear list of what to automate first, without anyone leaving their desk</h2>
-      <ol class="cols">
-        <li class="step"><span class="no">1</span><p class="item-title">Team survey</p><p class="item-body">Everyone tells us, in a short online survey, which tasks take their time.</p></li>
-        <li class="step"><span class="no">2</span><p class="item-title">Short Teams calls</p><p class="item-body">A few calls with the people doing the work, early in the morning, at lunch or after 5pm.</p></li>
-        <li class="step"><span class="no">3</span><p class="item-title">Ranked report</p><p class="item-body">Every workflow scored on time saved and effort, with what each would cost to build.</p></li>
-        <li class="step"><span class="no">4</span><p class="item-title">Readout call</p><p class="item-body">We go through the report together. You decide what, if anything, to build.</p></li>
-      </ol>
+  <!-- CALCULATOR -->
+  <section class="teal" aria-labelledby="calc-title">
+    <div class="wrap calc-wrap">
+      <div class="reveal">
+        <h2 id="calc-title">What does repeat admin add up to in your team?</h2>
+        <p class="lead" style="margin-top:24px">Move the sliders to match your business. It is plain arithmetic on your own figures, so you can see the size of the problem before any call.</p>
+      </div>
+      <form class="calc reveal" style="--d:.1s" onsubmit="return false" aria-label="Admin hours calculator">
+        <div class="field">
+          <label for="c-people">People in your team <output id="o-people" for="c-people">20</output></label>
+          <input id="c-people" type="range" min="5" max="150" step="1" value="20">
+        </div>
+        <div class="field">
+          <label for="c-hours">Hours each person spends on repeat admin, per week <output id="o-hours" for="c-hours">3</output></label>
+          <input id="c-hours" type="range" min="1" max="15" step="0.5" value="3">
+        </div>
+        <div class="field">
+          <label for="c-rate">Typical cost of an hour of staff time <output id="o-rate" for="c-rate">£25</output></label>
+          <input id="c-rate" type="range" min="10" max="80" step="1" value="25">
+        </div>
+        <div class="result">
+          <p class="big"><span id="r-year-vis" aria-hidden="true">£78,000</span><span class="sr" id="r-year" aria-live="polite">£78,000 a year</span></p>
+          <p class="sub"><span id="r-week">60 hours a week</span> · <span id="r-hours">3,120 hours a year</span></p>
+          <p class="fine">Your own numbers, not a promise of savings. The audit finds which of these hours can actually be taken on.</p>
+        </div>
+      </form>
     </div>
   </section>
 
-  <section id="prices" aria-labelledby="prices-title">
+  <!-- HOW (stepper) -->
+  <section id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <h2 id="prices-title">Fixed prices, agreed before we start</h2>
+      <h2 id="how-title" class="reveal">A clear list of what to automate first, without anyone leaving their desk</h2>
+      <div class="how-grid">
+        <div class="tabs" role="tablist" aria-label="How the audit works">
+          <button class="tab reveal" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="no">1</span><span class="t">Team survey</span><span class="b">Everyone tells us, in a short online survey, which tasks take their time.</span><span class="bar-t"></span></button>
+          <button class="tab reveal" style="--d:.06s" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="no">2</span><span class="t">Short Teams calls</span><span class="b">A few calls with the people doing the work, early in the morning, at lunch or after 5pm.</span><span class="bar-t"></span></button>
+          <button class="tab reveal" style="--d:.12s" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="no">3</span><span class="t">Ranked report</span><span class="b">Every workflow scored on time saved and effort, with what each would cost to build.</span><span class="bar-t"></span></button>
+          <button class="tab reveal" style="--d:.18s" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="no">4</span><span class="t">Readout call</span><span class="b">We go through the report together. You decide what, if anything, to build.</span><span class="bar-t"></span></button>
+        </div>
+
+        <div class="stage-wrap reveal" style="--d:.1s">
+          <div class="stage-box" aria-live="off">
+            <!-- 1 survey -->
+            <div class="panel on" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+              <div class="window" aria-hidden="true">
+                <div class="window-bar"><i></i><i></i><i></i></div>
+                <div class="window-body">
+                  <h3>Which tasks take your time?</h3>
+                  <div class="q done" style="--d:.3s"><span class="cb"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.5L10 3.5"/></svg></span><span class="sk" style="width:64%"></span></div>
+                  <div class="q"><span class="cb"></span><span class="sk" style="width:48%"></span></div>
+                  <div class="q done" style="--d:.7s"><span class="cb"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.5L10 3.5"/></svg></span><span class="sk" style="width:72%"></span></div>
+                  <div class="q done" style="--d:1.1s"><span class="cb"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.5L10 3.5"/></svg></span><span class="sk" style="width:55%"></span></div>
+                  <div class="q"><span class="cb"></span><span class="sk" style="width:40%"></span></div>
+                  <p class="caption">Example survey</p>
+                </div>
+              </div>
+            </div>
+            <!-- 2 calls -->
+            <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+              <div class="call" aria-hidden="true">
+                <div class="tiles"><div class="tile act"><i></i></div><div class="tile"><i></i></div><div class="tile"><i></i></div><div class="tile"><i></i></div></div>
+                <div class="chips"><span class="chip">Early in the morning</span><span class="chip on">At lunch</span><span class="chip">After 5pm</span></div>
+                <p class="caption">Example call</p>
+              </div>
+            </div>
+            <!-- 3 report -->
+            <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+              <figure class="window" aria-labelledby="report-title">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="window-body">
+                  <h3 id="report-title">Where AI saves this team the most time</h3>
+                  <ol class="rank">
+                    <li class="first"><span class="n">1</span><div><p class="t">Monthly client reports</p><p class="m">High impact · Low effort · Build first</p><div class="bar" style="--w:92%;--d:.25s"><b></b></div></div></li>
+                    <li><span class="n">2</span><div><p class="t">Chasing timesheets and approvals</p><p class="m">High impact · Low effort</p><div class="bar" style="--w:82%;--d:.4s"><b></b></div></div></li>
+                    <li><span class="n">3</span><div><p class="t">First drafts of proposals</p><p class="m">Medium impact · Medium effort</p><div class="bar" style="--w:56%;--d:.55s"><b></b></div></div></li>
+                  </ol>
+                  <figcaption class="caption">Example audit report</figcaption>
+                </div>
+              </figure>
+            </div>
+            <!-- 4 readout -->
+            <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4">
+              <div class="window" aria-hidden="true">
+                <div class="window-bar"><i></i><i></i><i></i></div>
+                <div class="window-body">
+                  <h3>You decide</h3>
+                  <div class="sw"><span>Monthly client reports</span><span class="tog on" style="--d:.3s"></span></div>
+                  <div class="sw"><span>Chasing timesheets and approvals</span><span class="tog on" style="--d:.6s"></span></div>
+                  <div class="sw"><span>First drafts of proposals</span><span class="tog"></span></div>
+                  <p class="caption">Example readout</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="on-dark" id="prices" aria-labelledby="prices-title">
+    <div class="wrap">
+      <h2 id="prices-title" class="reveal">Fixed prices, agreed before we start</h2>
       <div class="plans">
-        <article class="plan featured">
+        <article class="plan featured reveal">
           <p class="label">Start here</p>
           <h3>AI Workflow Audit</h3>
           <p class="price">£1,950</p>
           <p class="unit">up to 50 staff · £2,950 for 51–150 staff</p>
           <p class="desc">Survey, Teams calls, ranked report and readout call. Paid in two halves: at the start and on delivery of the report.</p>
         </article>
-        <article class="plan">
+        <article class="plan reveal" style="--d:.1s">
           <p class="label">Then</p>
           <h3>Workflow build</h3>
           <p class="price">£1,500–£4,000</p>
           <p class="unit">per workflow</p>
           <p class="desc">The top workflows from your report, built in your tools, tested with your team and handed over.</p>
         </article>
-        <article class="plan">
+        <article class="plan reveal" style="--d:.2s">
           <p class="label">Ongoing</p>
           <h3>Monthly support</h3>
           <p class="price">£400–£900</p>
@@ -254,7 +641,7 @@ h2.wide{max-width:26em}
           <p class="desc">Fixes, tweaks and new prompts as your work changes, with a monthly check-in.</p>
         </article>
       </div>
-      <div class="extras">
+      <div class="extras reveal">
         <h3>Also available</h3>
         <ul>
           <li><span>AI policy pack</span><span>£595</span></li>
@@ -272,70 +659,112 @@ h2.wide{max-width:26em}
     </div>
   </section>
 
-  <section class="sand" aria-labelledby="who-title">
-    <div class="wrap tight who">
-      <h2 id="who-title">Built for owner-run teams of 10 to 150 people</h2>
-      <ul>
-        <li>Marketing and creative agencies</li>
-        <li>Recruitment agencies</li>
-        <li>Logistics, freight and wholesale</li>
-        <li>Lettings and property management</li>
-        <li>Accountants and bookkeepers</li>
-        <li>M&amp;E and building services</li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="safe-title">
+  <!-- TRUST -->
+  <section class="sand" aria-labelledby="safe-title">
     <div class="wrap">
-      <h2 id="safe-title" class="wide">Your data stays yours, and a person checks the work</h2>
-      <div class="cols three">
-        <div><p class="item-title">Business AI tools only</p><p class="item-body">We use business plans that don't train on your data, inside the Microsoft 365 or Google Workspace you already pay for where we can.</p></div>
-        <div><p class="item-title">A person signs off</p><p class="item-body">Workflows prepare drafts and updates. Your team checks anything before it goes to a client.</p></div>
-        <div><p class="item-title">A simple AI policy</p><p class="item-body">Every build comes with clear rules on which tools to use and what data can go into them.</p></div>
+      <h2 id="safe-title" class="reveal">Your data stays yours, and a person checks the work</h2>
+      <div class="tbento">
+        <article class="tcell tw3 reveal">
+          <div class="tstage" aria-hidden="true">
+            <svg viewBox="0 0 300 190" fill="none">
+              <rect x="20" y="30" width="110" height="130" rx="14" fill="#fff" stroke="#C9C5BC"/>
+              <g fill="#D8D5CE"><rect x="36" y="50" width="60" height="7" rx="3.5"/><rect x="36" y="68" width="78" height="5" rx="2.5"/><rect x="36" y="80" width="64" height="5" rx="2.5"/><rect x="36" y="92" width="72" height="5" rx="2.5"/></g>
+              <rect x="36" y="116" width="78" height="26" rx="8" fill="#E6F2F1" stroke="#B7DAD6"/>
+              <path class="b-flow" d="M136 95H176" stroke="#0F766E" stroke-width="2.5"/>
+              <path d="M170 87l10 8-10 8" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M232 22l46 16v44c0 34-20 56-46 68-26-12-46-34-46-68V38z" fill="#0F766E"/>
+              <rect x="217" y="82" width="30" height="24" rx="6" fill="#fff"/><path d="M222 82v-8a10 10 0 0120 0v8" stroke="#fff" stroke-width="4" fill="none"/>
+              <circle cx="232" cy="94" r="3.5" fill="#0F766E"/>
+            </svg>
+          </div>
+          <div><p class="item-title">Business AI tools only</p><p class="item-body">We use business plans that don't train on your data, inside the Microsoft 365 or Google Workspace you already pay for where we can.</p></div>
+        </article>
+        <article class="tcell tw3 night reveal" style="--d:.08s">
+          <div class="tstage" aria-hidden="true">
+            <svg viewBox="0 0 300 190" fill="none">
+              <rect x="30" y="34" width="150" height="122" rx="14" fill="#fff" stroke="#C9C5BC"/>
+              <g fill="#D8D5CE"><rect x="48" y="54" width="80" height="7" rx="3.5"/><rect x="48" y="74" width="112" height="5" rx="2.5"/><rect x="48" y="86" width="96" height="5" rx="2.5"/><rect x="48" y="98" width="104" height="5" rx="2.5"/></g>
+              <rect x="48" y="120" width="64" height="22" rx="11" fill="#5EEAD4"/><path d="M68 131l5 5 10-10" stroke="#0E1116" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="236" cy="82" r="34" fill="#0F766E"/><circle cx="236" cy="72" r="12" fill="#fff"/><path d="M214 108c4-16 40-16 44 0" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="262" cy="52" r="14" fill="#5EEAD4"/><path d="M255 52l5 5 9-10" stroke="#0E1116" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div><p class="item-title">A person signs off</p><p class="item-body">Workflows prepare drafts and updates. Your team checks anything before it goes to a client.</p></div>
+        </article>
+        <article class="tcell tw6 tealc reveal" style="--d:.16s">
+          <div class="tstage wide" aria-hidden="true">
+            <svg viewBox="0 0 420 120" fill="none">
+              <g><rect x="10" y="14" width="190" height="92" rx="14" fill="#fff" stroke="#C9C5BC"/>
+              <circle cx="36" cy="40" r="9" fill="#0F766E"/><path d="M32 40l3 3 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="36" width="110" height="7" rx="3.5" fill="#D8D5CE"/>
+              <circle cx="36" cy="66" r="9" fill="#0F766E"/><path d="M32 66l3 3 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="62" width="84" height="7" rx="3.5" fill="#D8D5CE"/>
+              <circle cx="36" cy="92" r="9" fill="#0F766E"/><path d="M32 92l3 3 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="88" width="100" height="7" rx="3.5" fill="#D8D5CE"/></g>
+              <path class="b-flow" d="M210 60H250" stroke="#0F766E" stroke-width="2.5"/>
+              <g><rect x="260" y="30" width="150" height="60" rx="14" fill="#5EEAD4"/><rect x="278" y="50" width="86" height="7" rx="3.5" fill="#0E1116" opacity=".7"/><rect x="278" y="64" width="60" height="6" rx="3" fill="#0E1116" opacity=".35"/></g>
+            </svg>
+          </div>
+          <div><p class="item-title">A simple AI policy</p><p class="item-body">Every build comes with clear rules on which tools to use and what data can go into them.</p></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="dark msp" id="msp" aria-labelledby="msp-title">
+  <!-- MSP -->
+  <section class="deep msp on-dark" id="msp" aria-labelledby="msp-title" style="background:var(--teal-deep)">
     <div class="wrap">
-      <div class="copy">
+      <div class="reveal">
         <h2 id="msp-title">Offer AI to your clients without hiring for it</h2>
         <p class="lead">Your clients are already asking about AI and Copilot. Offer the AI Workflow Audit under your own name: we do the work in the background, you keep the client relationship and a margin.</p>
       </div>
-      <ul>
-        <li>White-label audits, builds and support</li>
-        <li>Copilot readiness checks and AI policy packs</li>
-        <li>A referral fee if you'd rather just introduce us</li>
-        <li style="padding:0;border:0"><a class="btn btn-light" href="mailto:charlie@nousia.uk?subject=Partnering">Talk about partnering</a></li>
-      </ul>
+      <div class="reveal" style="--d:.1s"><figure class="msp-fig" aria-hidden="true">
+          <svg viewBox="0 0 420 200" fill="none">
+            <g stroke="#5EEAD4" stroke-width="2" class="b-flow" style="animation:dash 1.1s linear infinite"><path d="M210 100L70 40"/><path d="M210 100L70 160"/><path d="M210 100L350 40"/><path d="M210 100L350 160"/></g>
+            <circle cx="210" cy="100" r="46" fill="#5EEAD4"/>
+            <circle cx="210" cy="90" r="13" fill="#0B3B38"/><path d="M186 124c4-18 44-18 48 0" stroke="#0B3B38" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#0B3B38" stroke="#5EEAD4" stroke-width="2"><rect x="30" y="18" width="80" height="44" rx="12"/><rect x="30" y="138" width="80" height="44" rx="12"/><rect x="310" y="18" width="80" height="44" rx="12"/><rect x="310" y="138" width="80" height="44" rx="12"/></g>
+            <g fill="#5EEAD4" opacity=".55"><rect x="44" y="34" width="44" height="6" rx="3"/><rect x="44" y="46" width="30" height="5" rx="2.5"/><rect x="44" y="154" width="44" height="6" rx="3"/><rect x="44" y="166" width="30" height="5" rx="2.5"/><rect x="324" y="34" width="44" height="6" rx="3"/><rect x="324" y="46" width="30" height="5" rx="2.5"/><rect x="324" y="154" width="44" height="6" rx="3"/><rect x="324" y="166" width="30" height="5" rx="2.5"/></g>
+          </svg>
+        </figure>
+        <ul style="display:flex;flex-direction:column;gap:12px">
+        <li class="pt">White-label audits, builds and support</li>
+        <li class="pt">Copilot readiness checks and AI policy packs</li>
+        <li class="pt">A referral fee if you'd rather just introduce us</li>
+        <li><a class="btn btn-mint" href="mailto:charlie@nousia.uk?subject=Partnering">Talk about partnering</a></li>
+      </ul></div>
     </div>
   </section>
 
-  <section class="sand faq" aria-labelledby="faq-title">
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <h2 id="faq-title">Questions people ask</h2>
-      <dl>
-        <dt class="q">Do you need to come into the office?</dt>
-        <dd class="a">No. Everything happens online: a survey, short Teams calls and a written report.</dd>
-        <dt class="q">Do we need new software?</dt>
-        <dd class="a">Usually not. Workflows are built in the tools you already use wherever possible, and the report says up front if anything new is needed and what it costs.</dd>
-        <dt class="q">Do we have to buy a build after the audit?</dt>
-        <dd class="a">No. The report is yours to act on however you like, with us, your IT provider or your own team.</dd>
-        <dt class="q">Will AI replace my staff?</dt>
-        <dd class="a">The aim is to take the repeat admin off them, so they spend their time on clients and the work they were hired for.</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="cta-band" id="book" aria-labelledby="book-title">
-    <div class="wrap">
-      <div class="copy">
-        <h2 id="book-title">Find out where your team's hours go</h2>
-        <p class="lead">Book a free 20-minute call. You'll leave with two or three quick wins, whether or not we work together.</p>
+      <h2 id="faq-title" class="reveal">Questions people ask</h2>
+      <div class="list reveal" style="--d:.08s">
+        <details open>
+          <summary>Do you need to come into the office?</summary>
+          <p class="a">No. Everything happens online: a survey, short Teams calls and a written report.</p>
+        </details>
+        <details>
+          <summary>Do we need new software?</summary>
+          <p class="a">Usually not. Workflows are built in the tools you already use wherever possible, and the report says up front if anything new is needed and what it costs.</p>
+        </details>
+        <details>
+          <summary>Do we have to buy a build after the audit?</summary>
+          <p class="a">No. The report is yours to act on however you like, with us, your IT provider or your own team.</p>
+        </details>
+        <details>
+          <summary>Will AI replace my staff?</summary>
+          <p class="a">The aim is to take the repeat admin off them, so they spend their time on clients and the work they were hired for.</p>
+        </details>
       </div>
-      <div class="cta-side">
-        <a class="btn btn-light" href="mailto:charlie@nousia.uk?subject=20-minute%20call">Book a 20-minute call</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title" class="reveal">Find out where your team's hours go</h2>
+      <p class="lead reveal">Book a free 20-minute call. You'll leave with two or three quick wins, whether or not we work together.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-dark" href="https://cal.com/nousia/20-minute-call">Book a 20-minute call <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <p class="alt">or call <a href="tel:+447493325040">07493 325040</a> · <a href="mailto:charlie@nousia.uk">charlie@nousia.uk</a></p>
       </div>
     </div>
@@ -352,5 +781,90 @@ h2.wide{max-width:26em}
     <p>© 2026 Nousia · Charlie Best</p>
   </div>
 </footer>
+
+<div class="callbar" id="callbar"><a class="btn btn-mint" href="https://cal.com/nousia/20-minute-call">Book a 20-minute call</a></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll (content stays visible if this never runs)
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // progress line + mobile call bar
+  var pr=document.getElementById('progress'),cb=document.getElementById('callbar');
+  function onScroll(){
+    var y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;
+    pr.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    cb.classList.toggle('show',y>560&&y<max-760);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // stop motion dots for reduced motion
+  if(reduce){document.querySelectorAll('animateMotion').forEach(function(a){a.parentNode.removeChild(a)})}
+
+  // calculator
+  var p=document.getElementById('c-people'),hr=document.getElementById('c-hours'),r=document.getElementById('c-rate');
+  var nf=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
+  var vis=document.getElementById('r-year-vis'),cur=0,raf;
+  function fill(i){i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%')}
+  function tween(to){
+    cancelAnimationFrame(raf);
+    if(reduce){cur=to;vis.textContent='£'+nf.format(to);return}
+    var from=cur,t0=null,d=450;
+    function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);cur=from+(to-from)*e;vis.textContent='£'+nf.format(Math.round(cur));if(k<1)raf=requestAnimationFrame(step)}
+    raf=requestAnimationFrame(step);
+  }
+  function calc(){
+    var people=+p.value,hours=+hr.value,rate=+r.value;
+    var week=people*hours,year=week*52,cost=year*rate;
+    [p,hr,r].forEach(fill);
+    document.getElementById('o-people').textContent=people;
+    document.getElementById('o-hours').textContent=hours;
+    document.getElementById('o-rate').textContent='£'+rate;
+    document.getElementById('r-week').textContent=nf.format(week)+' hours a week';
+    document.getElementById('r-hours').textContent=nf.format(year)+' hours a year';
+    document.getElementById('r-year').textContent='£'+nf.format(cost)+' a year';
+    tween(cost);
+  }
+  [p,hr,r].forEach(function(i){i.addEventListener('input',calc)});
+  cur=0;calc();
+
+  // stepper
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),panels=[].slice.call(document.querySelectorAll('.panel'));
+  var idx=0,timer=null,DUR=6000,userStopped=reduce,visible=false;
+  function show(n,focus){
+    idx=n;
+    tabs.forEach(function(t,i){
+      var on=i===n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      var b=t.querySelector('.bar-t');b.classList.remove('run');
+      if(on){void b.offsetWidth;if(!userStopped){b.style.setProperty('--dur',DUR+'ms');b.classList.add('run')}}
+    });
+    panels.forEach(function(pn,i){pn.classList.toggle('on',i===n)});
+    if(focus)tabs[n].focus();
+    schedule();
+  }
+  function schedule(){clearTimeout(timer);if(userStopped||!visible)return;timer=setTimeout(function(){show((idx+1)%tabs.length)},DUR)}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){userStopped=true;show(i)});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,n=null;
+      if(k==='ArrowDown'||k==='ArrowRight')n=(idx+1)%tabs.length;
+      else if(k==='ArrowUp'||k==='ArrowLeft')n=(idx+tabs.length-1)%tabs.length;
+      else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;
+      if(n!==null){e.preventDefault();userStopped=true;show(n,true)}
+    });
+  });
+  var how=document.querySelector('.how-grid');
+  if('IntersectionObserver' in window&&how){
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!userStopped){show(idx)}else{clearTimeout(timer)}},{threshold:.35}).observe(how);
+  }
+  show(0);
+})();
+</script>
 </body>
 </html>
